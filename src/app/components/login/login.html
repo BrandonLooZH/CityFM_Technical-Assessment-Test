@@ -1,0 +1,59 @@
+<main class="login-page">
+  <div class="login-card glow-border-traveling">
+    <h1 class="login-title">System Login</h1>
+    <p class="login-subtitle">Enter your credentials to continue</p>
+
+    <form [formGroup]="_LoginForm" (ngSubmit)="onSubmit()" novalidate>
+      @let username = _LoginForm.controls.username;
+      @let password = _LoginForm.controls.password;
+      @let usernameError = _Submitted() && username.invalid;
+      @let passwordError = _Submitted() && password.invalid;
+
+      <div class="form-group">
+        <label class="required" for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          formControlName="username"
+          autocomplete="username"
+          autocapitalize="none"
+          placeholder="Enter username"
+          [attr.aria-invalid]="usernameError"
+          [attr.aria-describedby]="usernameError ? 'username-error' : null"
+        />
+        @if (usernameError) {
+          <span class="field-error" id="username-error">Enter your username.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label class="required" for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          autocomplete="current-password"
+          placeholder="Enter password"
+          [attr.aria-invalid]="passwordError"
+          [attr.aria-describedby]="passwordError ? 'password-error' : null"
+        />
+        @if (passwordError) {
+          <span class="field-error" id="password-error">Enter your password.</span>
+        }
+      </div>
+
+      <button type="submit" class="btn-login" [disabled]="_Loading()">
+        @if (_Loading()) {
+          <span class="spinner" aria-hidden="true"></span>
+          Signing in...
+        } @else {
+          Login
+        }
+      </button>
+
+      @if (_ErrorMessage()) {
+        <p class="field-error login-error" role="alert">{{ _ErrorMessage() }}</p>
+      }
+    </form>
+  </div>
+</main>

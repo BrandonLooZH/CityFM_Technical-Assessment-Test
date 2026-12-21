@@ -1,3 +1,18 @@
 import { Routes } from '@angular/router';
+import { Login } from './components/login/login';
+import { Navigation2 } from './layouts/navigation-2/navigation-2';
+import { authGuard } from './components/login/service/login-services.services';
+import { Dashboard } from './pages/dashboard/dashboard';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  { path: '', redirectTo: 'login', pathMatch: 'full' },
+  { path: 'login', component: Login },
+  {
+    path: '',
+    component: Navigation2,
+    canActivate: [authGuard],
+    children: [
+      { path: 'dashboard', component: Dashboard, data: { title: 'Dashboard' } },
+    ],
+  },
+];
