@@ -1,0 +1,23 @@
+<div class="layout">
+  <header class="main-nav">
+    <a class="main-nav__brand" routerLink="/dashboard">{{ _BrandTitle }}</a>
+
+    <nav class="main-nav__links" aria-label="Main">
+      @for (link of _Links; track link.path) {
+        <a [routerLink]="link.path" routerLinkActive="active" ariaCurrentWhenActive="page">
+          {{ link.title }}
+        </a>
+      }
+    </nav>
+
+    <div class="main-nav__user">
+      <span class="main-nav__avatar" aria-hidden="true">{{ _UserInitial }}</span>
+      <span class="main-nav__name">{{ _UserName }}</span>
+      <button type="button" class="main-nav__logout" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main class="layout__content">
+    <router-outlet />
+  </main>
+</div>
