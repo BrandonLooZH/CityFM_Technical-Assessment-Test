@@ -1,1 +1,225 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+/* ===== 1. Design tokens ===== */
+:root {
+  color-scheme: dark;
+
+  --color-accent: #4cc9f0;
+  --color-accent-hover: #2fb5de;
+  --color-accent-light: rgba(76, 201, 240, 0.12);
+  --color-accent-2: #3b4fe0;
+  --color-on-accent: #051016;
+
+  --color-bg-page: #070b16;
+  --color-bg-surface: #10182b;
+  --color-bg-surface-raised: #17213a;
+
+  --color-border: #2a3654;
+  --color-border-glow: rgba(76, 201, 240, 0.4);
+
+  --color-text-primary: #e6edf7;
+  --color-text-secondary: #8b98b8;
+
+  --color-success: #2de8a6;
+  --color-warning: #ffb020;
+  --color-error: #ff4d6d;
+
+  --font-family-main: 'Inter', 'Segoe UI', sans-serif;
+  --font-family-display: 'Space Grotesk', 'Inter', sans-serif;
+
+  --radius-button: 999px;
+  --radius-input: 0.625rem;
+  --radius-panel: 0.75rem;
+
+  --panel-blur: blur(14px);
+  --page-max-width: 80rem;
+  --page-gutter: clamp(1rem, 3vw, 3rem);
+}
+
+/* ===== 2. Base ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-main);
+  font-size: 0.875rem;
+  color: var(--color-text-primary);
+  background:
+    radial-gradient(circle at 85% 8%, rgba(76, 201, 240, 0.18), transparent 55%),
+    var(--color-bg-page);
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-family-display);
+  letter-spacing: 0.01em;
+}
+
+/* ===== 3. Layout ===== */
+.main-content {
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin-inline: auto;
+  padding: 1rem var(--page-gutter);
+}
+
+.toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-bottom: 1rem;
+}
+
+/* ===== 4. Buttons ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-button);
+  cursor: pointer;
+}
+
+.btn-primary {
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+}
+
+.btn-primary:hover {
+  background: var(--color-accent-hover);
+}
+
+.btn-secondary {
+  color: var(--color-text-primary);
+  background: var(--color-bg-surface-raised);
+  border-color: var(--color-border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-accent);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===== 5. Forms ===== */
+input,
+select,
+textarea {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--color-text-primary);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+}
+
+select,
+textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.field-error {
+  font-size: 0.8125rem;
+  color: var(--color-error);
+}
+
+/* ===== 6. Effects ===== */
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px var(--color-border-glow),
+      0 0 12px color-mix(in srgb, var(--color-accent) 25%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px var(--color-border-glow),
+      0 0 22px color-mix(in srgb, var(--color-accent) 55%, transparent);
+  }
+}
+
+.main-nav a.active {
+  animation: pulseGlow 2.4s ease-in-out infinite;
+}
+
+@property --border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.glow-border-traveling {
+  position: relative;
+  border-radius: var(--radius-panel);
+  background: var(--color-bg-surface);
+}
+
+.glow-border-traveling::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--border-angle),
+    transparent 0%,
+    transparent 85%,
+    var(--color-accent) 92%,
+    #fff 96%,
+    var(--color-accent-2) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: travelBorder 3s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes travelBorder {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-nav a.active,
+  .glow-border-traveling::before {
+    animation: none;
+  }
+}
+
+/* ===== 7. Scrollbars ===== */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
