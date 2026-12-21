@@ -1,0 +1,27 @@
+<div class="main-content">
+  @if (_TaskService.error()) {
+    <div class="state" role="alert">
+      <p class="field-error">{{ _TaskService.error() }}</p>
+      <button type="button" class="btn btn-secondary" (click)="_TaskService.load()">Retry</button>
+    </div>
+  } @else if (_TaskService.loading() && !_TaskService.tasks().length) {
+    <p class="state" role="status">Loading tasks...</p>
+  } @else {
+    <app-smart-table-default
+      _TableTitle="Tasks"
+      [_FilteredBy]="_TaskService.tasks()"
+      [_DisplayData]="_Columns()"
+    />
+  }
+</div>
+
+<ng-template #statusCell let-task>
+  <app-status-badge [status]="task.status" />
+</ng-template>
+
+<ng-template #actionsCell let-task>
+  <span class="row-actions">
+    <a class="btn btn-secondary btn-sm" [routerLink]="['/tasks', task.id]">View</a>
+    <a class="btn btn-primary btn-sm" [routerLink]="['/tasks', task.id, 'edit']">Edit</a>
+  </span>
+</ng-template>
