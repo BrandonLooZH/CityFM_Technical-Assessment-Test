@@ -1,0 +1,131 @@
+<section class="table-card">
+  @if (_TableTitle() || _ButtonsList().length) {
+    <div class="topbar">
+      <h2 class="title">{{ _TableTitle() }}</h2>
+      <div class="topbar-buttons">
+        @for (item of _ButtonsList(); track $index) {
+          <button type="button" class="btn btn-primary" (click)="item._Click()">
+            {{ item._Text }}
+          </button>
+        }
+      </div>
+    </div>
+  }
+
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr class="header-row">
+          @for (col of _DisplayData(); track $index) {
+            <th [attr.aria-sort]="ariaSort(col._ColumnValue)">
+              @if (col._ColumnValue) {
+                <button type="button" class="sort-btn" (click)="toggleSort(col._ColumnValue)">
+                  <span>{{ col._ColumnName }}</span>
+                  @if (sortDir(col._ColumnValue); as dir) {
+                    <span class="sort-mark" aria-hidden="true">
+                      {{ dir === 'asc' ? '▲' : '▼' }}
+                      @if (_Sort().length > 1) {
+                        <sup>{{ sortIndex(col._ColumnValue) + 1 }}</sup>
+                      }
+                    </span>
+                  }
+                </button>
+              } @else {
+                {{ col._ColumnName }}
+              }
+            </th>
+          }
+        </tr>
+
+        @if (_CanFilter()) {
+          <tr class="filter-row">
+            @for (col of _DisplayData(); track $index) {
+              <th>
+                @if (col._ColumnValue) {
+                  <input
+                    class="filter-input"
+                    type="text"
+                    placeholder="Filter {{ col._ColumnName }}"
+                    [attr.aria-label]="'Filter ' + col._ColumnName"
+                    [value]="filterValue(col._ColumnValue)"
+                    (input)="setFilter(col._ColumnValue, $any($event.target).value)"
+                  />
+                }
+              </th>
+            }
+          </tr>
+        }
+      </thead>
+
+      <tbody>
+        @for (row of _PageRows(); track row.id ?? $index) {
+          <tr>
+            @for (col of _DisplayData(); track $index) {
+              <td [attr.data-label]="col._ColumnName">
+                @if (col._Template) {
+                  <ng-container
+                    *ngTemplateOutlet="col._Template; context: { $implicit: row }"
+                  ></ng-container>
+                } @else {
+                  {{ getValue(row, col._ColumnValue) }}
+                }
+              </td>
+            }
+          </tr>
+        } @empty {
+          <tr>
+            <td class="empty" [attr.colspan]="_ColumnCount()">No matching records</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pager">
+    <span class="pager-info">
+      {{ _RangeFrom() }}–{{ _RangeTo() }} of {{ _Processed().length }}
+    </span>
+
+    @if (_CanShowDataAmount()) {
+      <label class="page-size">
+        Rows
+        <select [value]="_SelectedDataAmount()" (change)="_SelectedDataAmount.set($any($event.target).value)">
+          @for (amount of _ShowDataAmountList; track amount) {
+            <option [value]="amount" [selected]="amount === _SelectedDataAmount()">{{ amount }}</option>
+          }
+        </select>
+      </label>
+    }
+
+    <div class="pager-buttons">
+      <button
+        type="button"
+        class="btn btn-secondary btn-sm"
+        [disabled]="_CurrentPage() === 1"
+        (click)="goToPage(_CurrentPage() - 1)"
+      >
+        Previous
+      </button>
+      @for (p of _PageButtons(); track p) {
+        <button
+          type="button"
+          class="btn btn-sm"
+          [class.btn-primary]="p === _CurrentPage()"
+          [class.btn-secondary]="p !== _CurrentPage()"
+          [attr.aria-current]="p === _CurrentPage() ? 'page' : null"
+          (click)="goToPage(p)"
+        >
+          {{ p }}
+        </button>
+      }
+      <button
+        type="button"
+        class="btn btn-secondary btn-sm"
+        [disabled]="_CurrentPage() === _TotalPages()"
+        (click)="goToPage(_CurrentPage() + 1)"
+      >
+        Next
+      </button>
+    </div>
+  </div>
+</section>
