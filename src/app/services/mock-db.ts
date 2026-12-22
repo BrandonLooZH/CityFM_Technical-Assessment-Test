@@ -16,6 +16,14 @@ export const MOCK_DB = {
       projectPriority: 'High',
       projectDescription: 'Create A Simple Task Management Website',
       projectDetails: { projectCreatedDate: '2026-12-21', projectDueDate: '2026-12-25' },
+    },{
+      projectId: 2,
+      projectName: 'Gunpla Showcase',
+      projectParticipants: ['Cyrus'],
+      projectStatus: 'Complete',
+      projectPriority: 'High',
+      projectDescription: '',
+      projectDetails: { projectCreatedDate: '2026-12-21', projectDueDate: '2026-12-25' },
     },
   ] as Project[],
   tasks: [
