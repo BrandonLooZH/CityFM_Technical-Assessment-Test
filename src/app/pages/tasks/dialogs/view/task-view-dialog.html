@@ -4,19 +4,21 @@
     <span class="priority">{{ task().priority }} priority</span>
   </div>
 
-  <!-- <img
+  <img
     class="task-image"
     [src]="task().imageUrl"
     [alt]="'Image for task: ' + task().name"
     width="300"
     height="200"
-  /> -->
+  />
 
   <div class="sections">
-    <!-- <app-collapsible-section title="Task details"> -->
+    <app-collapsible-section title="Task details">
       <dl class="facts">
         <dt>Description</dt>
         <dd>{{ task().description }}</dd>
+        <dt>Project</dt>
+        <dd>{{ _ProjectName() }}</dd>
         <dt>Assigned to</dt>
         <dd>{{ task().assignedTo }}</dd>
         <dt>Created</dt>
@@ -24,11 +26,11 @@
         <dt>Due</dt>
         <dd>{{ task().details.dueDate | date: 'mediumDate' }}</dd>
       </dl>
-    <!-- </app-collapsible-section> -->
+    </app-collapsible-section>
 
-    <!-- <app-collapsible-section title="Additional notes"> -->
+    <app-collapsible-section title="Additional notes">
       <p class="notes">{{ task().details.notes || 'No notes yet.' }}</p>
-    <!-- </app-collapsible-section> -->
+    </app-collapsible-section>
   </div>
 
   <div popup-footer class="dialog-actions">

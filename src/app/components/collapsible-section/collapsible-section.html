@@ -1,0 +1,17 @@
+<section class="panel">
+  <h2 class="heading">
+    <button
+      type="button"
+      class="toggle"
+      [attr.aria-expanded]="open()"
+      [attr.aria-controls]="_BodyId"
+      (click)="open.set(!open())"
+    >
+      <span>{{ title() }}</span>
+      <span class="chevron" [class.open]="open()" aria-hidden="true">▾</span>
+    </button>
+  </h2>
+  <div class="body" [id]="_BodyId" [hidden]="!open()">
+    <ng-content />
+  </div>
+</section>

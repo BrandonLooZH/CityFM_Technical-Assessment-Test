@@ -1,9 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 import { MOCK_DB } from '../../../../services/mock-db';
+import { loadProjects, provideTestHttp } from '../dialog-test-utils';
 import { TaskViewDialog } from './task-view-dialog';
 
 describe('TaskViewDialog', () => {
   async function setup() {
+    TestBed.configureTestingModule({ providers: provideTestHttp() });
+    loadProjects();
     const fixture = TestBed.createComponent(TaskViewDialog);
     fixture.componentRef.setInput('task', MOCK_DB.tasks[0]);
     const edit = vi.fn();
@@ -18,6 +21,7 @@ describe('TaskViewDialog', () => {
     expect(el.querySelector('img')!.getAttribute('alt')).toContain('Design Login Screen');
     expect(el.textContent).toContain('Ensure mobile-first design');
     expect(el.textContent).toContain('Mar 10, 2026');
+    expect(el.textContent).toContain('City FM Technical Assessment Test');
   });
 
   it('collapses a section from its header', async () => {
