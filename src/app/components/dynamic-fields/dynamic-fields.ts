@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
-import { FormFieldSchema, TaskForm } from '../../services/task-form.model';
+import { FormFieldSchema, SelectOption, TaskForm } from '../../services/task-form.model';
 
 let nextId = 0;
 
@@ -14,11 +14,17 @@ let nextId = 0;
 export class DynamicFields {
   form = input.required<TaskForm>();
   fields = input.required<readonly FormFieldSchema[]>();
+  /** Choices for selects whose options come from data, keyed by field name */
+  options = input<Record<string, readonly SelectOption[]>>({});
 
   private readonly _Prefix = `field-${nextId++}`;
 
   protected id(field: FormFieldSchema): string {
     return `${this._Prefix}-${field.name}`;
+  }
+
+  protected optionsFor(field: FormFieldSchema): readonly SelectOption[] {
+    return this.options()[field.name] ?? (field.options ?? []).map((o) => ({ value: o, label: o }));
   }
 
   protected error(field: FormFieldSchema): string {

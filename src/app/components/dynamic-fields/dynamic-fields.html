@@ -11,8 +11,11 @@
             [attr.aria-invalid]="!!error(field)"
             [attr.aria-describedby]="error(field) ? id(field) + '-error' : null"
           >
-            @for (option of field.options; track option) {
-              <option [value]="option">{{ option }}</option>
+            @if (field.placeholder) {
+              <option value="" disabled>{{ field.placeholder }}</option>
+            }
+            @for (option of optionsFor(field); track option.value) {
+              <option [value]="option.value">{{ option.label }}</option>
             }
           </select>
         }
