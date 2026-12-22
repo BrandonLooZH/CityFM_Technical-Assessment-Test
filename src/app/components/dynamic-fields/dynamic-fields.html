@@ -1,0 +1,44 @@
+<div [formGroup]="form()">
+  @for (field of fields(); track field.name) {
+    <div class="field">
+      <label [for]="id(field)" [class.required]="field.required">{{ field.label }}</label>
+
+      @switch (field.type) {
+        @case ('select') {
+          <select
+            [id]="id(field)"
+            [formControlName]="field.name"
+            [attr.aria-invalid]="!!error(field)"
+            [attr.aria-describedby]="error(field) ? id(field) + '-error' : null"
+          >
+            @for (option of field.options; track option) {
+              <option [value]="option">{{ option }}</option>
+            }
+          </select>
+        }
+        @case ('textarea') {
+          <textarea
+            rows="3"
+            [id]="id(field)"
+            [formControlName]="field.name"
+            [attr.aria-invalid]="!!error(field)"
+            [attr.aria-describedby]="error(field) ? id(field) + '-error' : null"
+          ></textarea>
+        }
+        @default {
+          <input
+            [type]="field.type"
+            [id]="id(field)"
+            [formControlName]="field.name"
+            [attr.aria-invalid]="!!error(field)"
+            [attr.aria-describedby]="error(field) ? id(field) + '-error' : null"
+          />
+        }
+      }
+
+      @if (error(field); as message) {
+        <span class="field-error" [id]="id(field) + '-error'">{{ message }}</span>
+      }
+    </div>
+  }
+</div>
