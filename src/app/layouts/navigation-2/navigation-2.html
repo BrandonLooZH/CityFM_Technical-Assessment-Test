@@ -4,9 +4,9 @@
 
     <nav class="main-nav__links" aria-label="Main">
       @for (link of _Links; track link.path) {
-        <a [routerLink]="link.path" routerLinkActive="active" ariaCurrentWhenActive="page">
-          {{ link.title }}
-        </a>
+      <a [routerLink]="link.path" routerLinkActive="active" ariaCurrentWhenActive="page">
+        {{ link.title }}
+      </a>
       }
     </nav>
 
@@ -20,4 +20,5 @@
   <main class="layout__content">
     <router-outlet />
   </main>
+  <app-task-dialogs />
 </div>

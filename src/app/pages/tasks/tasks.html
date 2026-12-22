@@ -21,30 +21,5 @@
 </ng-template>
 
 <ng-template #actionsCell let-task>
-  <span class="row-actions">
-    <button type="button" class="btn btn-secondary btn-sm" (click)="open('view', task)">View</button>
-    <button type="button" class="btn btn-primary btn-sm" (click)="open('edit', task)">Edit</button>
-    <button type="button" class="btn btn-danger btn-sm" (click)="open('delete', task)">Delete</button>
-  </span>
+  <app-task-row-actions [task]="task" />
 </ng-template>
-
-@switch (_Mode()) {
-  @case ('create') {
-    <app-task-create-dialog (closed)="closeDialog()" />
-  }
-  @case ('view') {
-    @if (_Selected(); as task) {
-      <app-task-view-dialog [task]="task" (closed)="closeDialog()" (editRequested)="open('edit', task)" />
-    }
-  }
-  @case ('edit') {
-    @if (_Selected(); as task) {
-      <app-task-edit-dialog [task]="task" (closed)="closeDialog()" />
-    }
-  }
-  @case ('delete') {
-    @if (_Selected(); as task) {
-      <app-task-delete-dialog [task]="task" (closed)="closeDialog()" />
-    }
-  }
-}

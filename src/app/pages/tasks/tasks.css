@@ -7,8 +7,3 @@
   text-align: center;
   color: var(--color-text-secondary);
 }
-
-.row-actions {
-  display: inline-flex;
-  gap: 0.5rem;
-}

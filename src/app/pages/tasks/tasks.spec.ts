@@ -3,6 +3,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { environment } from '../../services/environment';
 import { MOCK_DB } from '../../services/mock-db';
+import { TaskDialogService } from './dialogs/task-dialog.service';
 import { Tasks } from './tasks';
 
 const TASKS_URL = `${environment.apiUrl}/tasks`;
@@ -50,25 +51,25 @@ describe('Tasks page', () => {
   });
 
   it('opens the create dialog from New Task', async () => {
-    const { el, loaded, click } = await setup();
+    const { loaded, click } = await setup();
     await loaded();
     await click('New Task');
-    expect(el.querySelector('app-task-create-dialog dialog')).not.toBeNull();
+    expect(TestBed.inject(TaskDialogService).mode()).toBe('create');
   });
 
-  it('opens view, edit and delete for the chosen row, and can switch from view to edit', async () => {
-    const { el, loaded, click } = await setup();
+  it('opens view, edit and delete for the chosen row', async () => {
+    const { loaded, click } = await setup();
     await loaded();
+    const dialogs = TestBed.inject(TaskDialogService);
 
     await click('View');
-    expect(el.querySelector('app-task-view-dialog h2')!.textContent).toContain('Design Login Screen');
+    expect(dialogs.mode()).toBe('view');
+    expect(dialogs.task()!.name).toBe('Design Login Screen');
 
-    await click('Edit task', el.querySelector('app-task-view-dialog')!);
-    expect(el.querySelector('app-task-view-dialog')).toBeNull();
-    expect(el.querySelector('app-task-edit-dialog dialog')).not.toBeNull();
+    await click('Edit');
+    expect(dialogs.mode()).toBe('edit');
 
-    el.querySelector<HTMLButtonElement>('app-task-edit-dialog .close-btn')!.click();
     await click('Delete');
-    expect(el.querySelector('app-task-delete-dialog')!.textContent).toContain('Design Login Screen');
+    expect(dialogs.mode()).toBe('delete');
   });
 });

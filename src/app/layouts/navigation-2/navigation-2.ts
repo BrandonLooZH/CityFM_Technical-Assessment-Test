@@ -7,10 +7,11 @@ import {
   RouterOutlet,
 } from '@angular/router';
 import { LoginServices } from '../../components/login/service/login-services.services';
+import { TaskDialogs } from '../../pages/tasks/dialogs/task-dialogs';
 
 @Component({
   selector: 'app-navigation-2',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, TaskDialogs],
   templateUrl: './navigation-2.html',
   styleUrl: './navigation-2.css',
 })

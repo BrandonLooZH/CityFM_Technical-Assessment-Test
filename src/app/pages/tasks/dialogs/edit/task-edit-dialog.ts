@@ -2,7 +2,7 @@ import { Component, Injector, OnInit, inject, input, output, signal, viewChild }
 import { DynamicFields } from '../../../../components/dynamic-fields/dynamic-fields';
 import { Popup } from '../../../../components/popup/popup';
 import { UI_CONFIG } from '../../../../config/ui-config';
-import { TASK_FORM_FIELDS, TaskForm, applyFormToTask, buildTaskForm } from '../../../../services/task-form.model';
+import { TASK_FORM_FIELDS, TaskForm, applyFormToTask, buildTaskForm} from '../../../../services/task-form.model';
 import { Task } from '../../../../services/task.model';
 import { taskFormOptions } from '../../../../services/task-form.options';
 import { ProjectService } from '../../../../services/project.service';

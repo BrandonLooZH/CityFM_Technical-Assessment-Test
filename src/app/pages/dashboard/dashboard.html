@@ -1,0 +1,32 @@
+<div class="main-content">
+  <h1 class="page-title">Dashboard</h1>
+
+  @if (_TaskService.error()) {
+    <div class="state" role="alert">
+      <p class="field-error">{{ _TaskService.error() }}</p>
+      <button type="button" class="btn btn-secondary" (click)="_TaskService.load()">Retry</button>
+    </div>
+  } @else if (_TaskService.loading() && !_TaskService.tasks().length) {
+    <p class="state" role="status">Loading dashboard...</p>
+  } @else {
+    <app-metric-block [_MetricBlocks]="_Blocks()" />
+
+    <app-smart-table-default
+      _TableTitle="Next due"
+      [_ButtonsList]="_Buttons"
+      [_FilteredBy]="_NextDue()"
+      [_DisplayData]="_Columns()"
+      [_CanFilter]="false"
+      [_CanShowDataAmount]="false"
+      [_SelectedDataAmount]="'5'"
+    />
+  }
+</div>
+
+<ng-template #statusCell let-task>
+  <app-status-badge [status]="task.status" />
+</ng-template>
+
+<ng-template #actionsCell let-task>
+  <app-task-row-actions [task]="task" [canDelete]="false" />
+</ng-template>

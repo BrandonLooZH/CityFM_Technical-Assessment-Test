@@ -1,0 +1,14 @@
+.page-title {
+  margin: 0 0 1rem;
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--color-text-secondary);
+}
