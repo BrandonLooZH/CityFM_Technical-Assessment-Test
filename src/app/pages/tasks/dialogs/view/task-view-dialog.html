@@ -1,0 +1,38 @@
+<app-popup [title]="task().name" width="40rem" (closed)="closed.emit()" #popup>
+  <div class="summary">
+    <app-status-badge [status]="task().status" />
+    <span class="priority">{{ task().priority }} priority</span>
+  </div>
+
+  <!-- <img
+    class="task-image"
+    [src]="task().imageUrl"
+    [alt]="'Image for task: ' + task().name"
+    width="300"
+    height="200"
+  /> -->
+
+  <div class="sections">
+    <!-- <app-collapsible-section title="Task details"> -->
+      <dl class="facts">
+        <dt>Description</dt>
+        <dd>{{ task().description }}</dd>
+        <dt>Assigned to</dt>
+        <dd>{{ task().assignedTo }}</dd>
+        <dt>Created</dt>
+        <dd>{{ task().details.createdDate | date: 'mediumDate' }}</dd>
+        <dt>Due</dt>
+        <dd>{{ task().details.dueDate | date: 'mediumDate' }}</dd>
+      </dl>
+    <!-- </app-collapsible-section> -->
+
+    <!-- <app-collapsible-section title="Additional notes"> -->
+      <p class="notes">{{ task().details.notes || 'No notes yet.' }}</p>
+    <!-- </app-collapsible-section> -->
+  </div>
+
+  <div popup-footer class="dialog-actions">
+    <button type="button" class="btn btn-secondary" (click)="popup.close()">Close</button>
+    <button type="button" class="btn btn-primary" (click)="editRequested.emit()">Edit task</button>
+  </div>
+</app-popup>

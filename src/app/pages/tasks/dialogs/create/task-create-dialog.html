@@ -1,0 +1,32 @@
+<app-popup title="New task" width="34rem" (closed)="closed.emit()">
+  <ol class="steps" aria-label="Progress">
+    @for (step of _Steps; track step; let i = $index) {
+      <li [class.active]="i === _Step()" [class.done]="i < _Step()" [attr.aria-current]="i === _Step() ? 'step' : null">
+        <span class="num">{{ i + 1 }}</span>
+        <span class="label">{{ step }}</span>
+      </li>
+    }
+  </ol>
+
+  <form id="create-task-form" novalidate (submit)="$event.preventDefault(); advance()">
+    @if (_IsReview()) {
+      <dl class="review">
+        @for (item of review(); track item.label) {
+          <dt>{{ item.label }}</dt>
+          <dd>{{ item.value }}</dd>
+        }
+      </dl>
+    } @else {
+      <app-dynamic-fields [form]="_Form" [fields]="_StepFields()" />
+    }
+  </form>
+
+  <div popup-footer class="dialog-actions">
+    @if (_Step() > 0) {
+      <button type="button" class="btn btn-secondary" (click)="back()">Back</button>
+    }
+    <button type="submit" form="create-task-form" class="btn btn-primary" [disabled]="_Saving()">
+      {{ _IsReview() ? (_Saving() ? 'Creating...' : 'Create task') : 'Next' }}
+    </button>
+  </div>
+</app-popup>
