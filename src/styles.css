@@ -21,8 +21,14 @@
   --color-text-secondary: #8b98b8;
 
   --color-success: #2de8a6;
+  --color-success-2: #3db48a;
+  --color-success-3: #357d64;
   --color-warning: #ffb020;
+  --color-warning-2: #c5943a;
+  --color-warning-3: #624f2b;
   --color-error: #ff4d6d;
+  --color-error-2: #c9425b;
+  --color-error-3: #934554;
 
   --font-family-main: 'Inter', 'Segoe UI', sans-serif;
   --font-family-display: 'Space Grotesk', 'Inter', sans-serif;
