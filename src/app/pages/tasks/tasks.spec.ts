@@ -6,6 +6,7 @@ import { MOCK_DB } from '../../services/mock-db';
 import { Tasks } from './tasks';
 
 const TASKS_URL = `${environment.apiUrl}/tasks`;
+const PROJECTS_URL = `${environment.apiUrl}/projects`;
 
 describe('Tasks page', () => {
   async function setup() {
@@ -15,6 +16,7 @@ describe('Tasks page', () => {
     const el = fixture.nativeElement as HTMLElement;
     const http = TestBed.inject(HttpTestingController);
     const loaded = async () => {
+      http.expectOne(PROJECTS_URL).flush(MOCK_DB.projects);
       http.expectOne(TASKS_URL).flush(MOCK_DB.tasks);
       await fixture.whenStable();
     };
@@ -30,11 +32,13 @@ describe('Tasks page', () => {
     expect(el.textContent).toContain('Loading tasks');
     await loaded();
     expect(el.textContent).toContain('Design Login Screen');
+    expect(el.querySelector('tbody td[data-label=Project]')!.textContent).toContain('City FM Technical Assessment Test');
     expect(el.querySelector('app-status-badge')!.textContent).toContain('In Progress');
   });
 
   it('shows an error with a Retry button when loading fails', async () => {
     const { fixture, el, http } = await setup();
+    http.expectOne(PROJECTS_URL).flush(MOCK_DB.projects);
     http.expectOne(TASKS_URL).flush('boom', { status: 500, statusText: 'Server Error' });
     await fixture.whenStable();
     expect(el.querySelector('[role=alert]')!.textContent).toContain("Couldn't load tasks");
