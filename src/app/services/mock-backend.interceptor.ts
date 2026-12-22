@@ -1,7 +1,7 @@
 import { HttpErrorResponse, HttpInterceptorFn, HttpResponse } from '@angular/common/http';
 import { delay, of, throwError } from 'rxjs';
 import { NewTask, Task } from './task.model';
-import { MOCK_DB } from './mockdb';
+import { MOCK_DB } from './mock-db';
 
 const TASKS_KEY = 'mock-tasks';
 
@@ -58,6 +58,11 @@ function handleTasks(method: string, id: string | undefined, body: unknown) {
   const existing = tasks.find((t) => t.id === Number(id));
   if (!existing) return fail(404, 'Task not found.');
   if (method === 'GET') return ok(existing);
+
+  if (method === 'DELETE') {
+    saveTasks(tasks.filter((t) => t.id !== existing.id));
+    return ok(null);
+  }
 
   if (method === 'PUT') {
     const saved: Task = { ...(body as Task), id: existing.id };
