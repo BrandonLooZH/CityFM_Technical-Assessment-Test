@@ -68,28 +68,47 @@ export class Dashboard implements OnInit {
     const stats = this._Stats();
     const goToTasks = () => this._Router.navigate(['/tasks']);
 
-    const count = (title: string, value: number, icon: string, color: string, onClick?: () => void) =>
+    const count = (
+      title: string,
+      value: number,
+      icon: string,
+      color: string,
+      onClick?: () => void,
+    ) =>
       new C_MetricBlockDetails(
         {
           _Title: title,
           _Value: new C_MetricBlockValue_Summarized(String(value), { _DisplayTextSize: '2rem' }),
           _MetricBlockType: E_MetricBlockType.summarizedMetricBlock,
         },
-        { _ColSpan: 2, _Icon: icon, _ShowIcon: true, _IconBackgroundColor: color, _OnClick: onClick },
+        {
+          _ColSpan: 2,
+          _Icon: icon,
+          _ShowIcon: true,
+          _IconBackgroundColor: color,
+          _OnClick: onClick,
+        },
       );
 
-    const projects = this._Projects.projects().map((project) => {
-      const tasks = this._TaskService.tasks().filter((t) => t.belongsTo === project.projectId);
-      const done = tasks.filter((t) => t.status === 'Completed').length;
-      const due = new Date(`${project.projectDetails.projectDueDate}T00:00`).toLocaleDateString(
-        undefined,
-        { day: 'numeric', month: 'short', year: 'numeric' },
-      );
-      return new C_MetricBlockValue_Listed(project.projectName, {
-        _SubLabel: `${tasks.length} ${tasks.length === 1 ? 'task' : 'tasks'} · ${done} done · due ${due}`,
-        _IconColor: STATUS_COLOR[project.projectStatus],
-      });
-    });
+    const projectBlocks = this._Projects.projects().map(
+      (project) =>
+        new C_MetricBlockDetails(
+          {
+            _Title: project.projectName,
+            _Value: [
+              new C_MetricBlockValue_Listed('Status', {
+                _SubLabel: project.projectStatus,
+                _SubLabelColor: STATUS_COLOR[project.projectStatus],
+              }),
+              new C_MetricBlockValue_Listed('Participants', {
+                _SubLabel: project.projectParticipants.join(', '),
+              }),
+            ],
+            _MetricBlockType: E_MetricBlockType.listedMetricBlock,
+          },
+          { _ColSpan: 3 },
+        ),
+    );
 
     return [
       count('Total tasks', stats.total, '#', 'var(--color-accent)', goToTasks),
@@ -97,14 +116,7 @@ export class Dashboard implements OnInit {
       count('In Progress', stats.inProgress, '◐', 'var(--color-warning)'),
       count('Completed', stats.completed, '✓', 'var(--color-success)'),
       count('Overdue', stats.overdue, '!', 'var(--color-error)'),
-      new C_MetricBlockDetails(
-        {
-          _Title: 'Projects',
-          _Value: projects,
-          _MetricBlockType: E_MetricBlockType.listedMetricBlock,
-        },
-        { _ColSpan: 4 },
-      ),
+      ...projectBlocks,
     ];
   });
 

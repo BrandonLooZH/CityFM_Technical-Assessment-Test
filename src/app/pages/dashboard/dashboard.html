@@ -10,16 +10,6 @@
     <p class="state" role="status">Loading dashboard...</p>
   } @else {
     <app-metric-block [_MetricBlocks]="_Blocks()" />
-
-    <app-smart-table-default
-      _TableTitle="Next due"
-      [_ButtonsList]="_Buttons"
-      [_FilteredBy]="_NextDue()"
-      [_DisplayData]="_Columns()"
-      [_CanFilter]="false"
-      [_CanShowDataAmount]="false"
-      [_SelectedDataAmount]="'5'"
-    />
   }
 </div>
 
