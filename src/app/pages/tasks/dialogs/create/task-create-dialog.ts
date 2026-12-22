@@ -1,9 +1,11 @@
-import { Component, computed, inject, output, signal, viewChild } from '@angular/core';
+import { Component, Injector, computed, inject, output, signal, viewChild } from '@angular/core';
 import { DynamicFields } from '../../../../components/dynamic-fields/dynamic-fields';
 import { Popup } from '../../../../components/popup/popup';
 import { UI_CONFIG } from '../../../../config/ui-config';
 import { TASK_FORM_FIELDS, buildTaskForm, toNewTask } from '../../../../services/task-form.model';
-import { TaskService } from '../../../../services/task.service'; 
+import { taskFormOptions } from '../../../../services/task-form.options';
+import { ProjectService } from '../../../../services/project.service';
+import { TaskService } from '../../../../services/task.service';
 import { NotificationService } from '../../../../components/notification/Service/notification.service';
 
 @Component({
@@ -17,6 +19,7 @@ export class TaskCreateDialog {
 
   private _Popup = viewChild.required(Popup);
   private _Tasks = inject(TaskService);
+  private _Projects = inject(ProjectService);
   private _Notify = inject(NotificationService);
 
   protected readonly _Steps = UI_CONFIG.steps;
@@ -24,12 +27,17 @@ export class TaskCreateDialog {
   protected _Step = signal(0);
   protected _Saving = signal(false);
 
+  protected readonly _Options = taskFormOptions(this._Form, this._Projects.projects, inject(Injector));
+
   protected _IsReview = computed(() => this._Step() === this._Steps.length - 1);
   protected _StepFields = computed(() => TASK_FORM_FIELDS.filter((f) => f.step === this._Step()));
 
   protected review(): { label: string; value: string }[] {
     const value = this._Form.getRawValue();
-    return TASK_FORM_FIELDS.map((f) => ({ label: f.label, value: value[f.name] || '—' }));
+    return TASK_FORM_FIELDS.map((f) => {
+      const shown = this._Options()[f.name]?.find((o) => o.value === value[f.name])?.label;
+      return { label: f.label, value: shown ?? (value[f.name] || '—') };
+    });
   }
 
   /** Enter or the main button: go to the next step, or submit on the last one */
