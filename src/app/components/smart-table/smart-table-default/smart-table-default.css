@@ -147,13 +147,26 @@
     display: block;
   }
 
-  .header-row,
-  .filter-row {
+  /* header (sort) and filter rows become wrapping rows of chips and inputs.
+     The tr.* selectors are needed to beat `.data-table tr` above. */
+  .data-table tr.header-row,
+  .data-table tr.filter-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 0.75rem;
+    align-items: center;
+    gap: 0.5rem;
     padding: 0.5rem 0.875rem;
     background: var(--color-bg-surface-raised);
+  }
+
+  .data-table tr.filter-row {
+    padding-top: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .data-table tr.header-row::before {
+    content: 'Sort by';
+    color: var(--color-text-secondary);
   }
 
   .data-table thead th {
@@ -162,8 +175,15 @@
     box-shadow: none;
   }
 
-  .filter-row th {
-    flex: 1 1 100%;
+  /* columns that cannot be sorted or filtered (Action) have nothing to show here */
+  .data-table tr.header-row th:not(:has(.sort-btn)),
+  .data-table tr.filter-row th:not(:has(input)) {
+    display: none;
+  }
+
+  .data-table tr.filter-row th {
+    flex: 1 1 calc(50% - 0.5rem);
+    min-width: 7rem;
   }
 
   .data-table tbody tr {
