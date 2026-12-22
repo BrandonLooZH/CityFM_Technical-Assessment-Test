@@ -7,10 +7,7 @@ import {
   C_MetricBlockValue_Summarized,
   E_MetricBlockType,
 } from '../../components/metric-block/metric-block.models';
-import { SmartTableDefault } from '../../components/smart-table/smart-table-default/smart-table-default';
 import { C_DisplayField, C_SmartTableButton } from '../../components/smart-table/smart-table.model';
-import { StatusBadge } from '../../components/smart-table/status-badge';
-import { TaskRowActions } from '../../components/task-row-actions/task-row-actions';
 import { ProjectService } from '../../services/project.service';
 import { TaskService } from '../../services/task.service';
 
@@ -22,7 +19,7 @@ const STATUS_COLOR = {
 
 @Component({
   selector: 'app-dashboard',
-  imports: [MetricBlock, SmartTableDefault, StatusBadge, TaskRowActions],
+  imports: [MetricBlock],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })

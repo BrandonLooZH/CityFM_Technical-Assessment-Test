@@ -54,39 +54,18 @@ describe('Dashboard', () => {
   it('summarises each project', async () => {
     const { el, loaded } = await setup();
     await loaded();
-    const item = el.querySelector('.metric-block-list__item')!;
-    expect(item.textContent).toContain('City FM Technical Assessment Test');
-    expect(item.textContent).toContain('2 tasks · 1 done');
+    const project = MOCK_DB.projects[0];
+    expect(el.textContent).toContain(project.projectName);
+    expect(el.textContent).toContain(project.projectStatus);
+    expect(el.textContent).toContain(project.projectParticipants.join(', '));
   });
 
-  it('lists only open tasks in the due-soon table, with View and Edit but no Delete', async () => {
+  it('the total card goes to the tasks page', async () => {
     const { el, loaded } = await setup();
-    await loaded();
-    const rows = el.querySelectorAll('app-smart-table-default tbody tr');
-    expect(rows).toHaveLength(1);
-    expect(rows[0].textContent).toContain('Design Login Screen');
-    const buttons = Array.from(rows[0].querySelectorAll('button')).map((b) => b.textContent!.trim());
-    expect(buttons).toEqual(['View', 'Edit']);
-  });
-
-  it('opens the same popups as the tasks page', async () => {
-    const { el, loaded } = await setup();
-    await loaded();
-    el.querySelector<HTMLButtonElement>('app-smart-table-default tbody button')!.click();
-    expect(TestBed.inject(TaskDialogService).mode()).toBe('view');
-  });
-
-  it('the total card and All tasks button go to the tasks page', async () => {
-    const { fixture, el, loaded } = await setup();
     await loaded();
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
 
     el.querySelector<HTMLElement>('.is-clickable')!.click();
-    Array.from(el.querySelectorAll('app-smart-table-default .topbar button'))
-      .find((b) => b.textContent!.includes('All tasks'))!
-      .dispatchEvent(new Event('click'));
-    await fixture.whenStable();
-    expect(navigate).toHaveBeenCalledTimes(2);
     expect(navigate).toHaveBeenCalledWith(['/tasks']);
   });
 

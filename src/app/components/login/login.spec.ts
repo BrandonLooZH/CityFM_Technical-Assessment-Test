@@ -59,7 +59,7 @@ describe('Login', () => {
     type('username', 'admin');
     type('password', 'wrong');
     await submit();
-    http.expectOne('LOGIN_URL').flush(
+    http.expectOne(LOGIN_URL).flush(
       { error: 'Invalid username or password' },
       { status: 401, statusText: 'Unauthorized' },
     );
@@ -67,7 +67,7 @@ describe('Login', () => {
     expect(el.textContent).toContain('Invalid username or password');
 
     await submit();
-    http.expectOne('LOGIN_URL').error(new ProgressEvent('error'));
+    http.expectOne(LOGIN_URL).error(new ProgressEvent('error'));
     await fixture.whenStable();
     expect(el.textContent).toContain("Couldn't sign you in");
   });
