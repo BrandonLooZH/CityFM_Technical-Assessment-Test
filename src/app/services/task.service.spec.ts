@@ -37,4 +37,10 @@ describe('TaskService with the mock backend', () => {
     const service = await signedIn();
     await expect(firstValueFrom(service.getById(99))).rejects.toMatchObject({ status: 404 });
   });
+
+  it('deletes a task', async () => {
+    const service = await signedIn();
+    await firstValueFrom(service.remove(2));
+    await expect(firstValueFrom(service.getById(2))).rejects.toMatchObject({ status: 404 });
+  });
 });

@@ -51,4 +51,10 @@ export class TaskService {
         ),
       );
   }
+
+  remove(id: number): Observable<void> {
+    return this._Http
+      .delete<void>(`${this._Url}/${id}`)
+      .pipe(tap(() => this._Tasks.update((list) => list.filter((t) => t.id !== id))));
+  }
 }
