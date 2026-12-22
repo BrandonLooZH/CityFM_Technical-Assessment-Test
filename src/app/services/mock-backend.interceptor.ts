@@ -1,12 +1,18 @@
 import { HttpErrorResponse, HttpInterceptorFn, HttpResponse } from '@angular/common/http';
 import { delay, of, throwError } from 'rxjs';
-import { NewTask, Task } from './task.model';
+import { NewProject, NewTask, Project, Task } from './task.model';
 import { MOCK_DB } from './mock-db';
 
 const TASKS_KEY = 'mock-tasks';
+const PROJECTS_KEY = 'mock-projects';
 
 /** Stands in for the real API. Remove it from app.config.ts once a backend exists. */
 export const mockBackendInterceptor: HttpInterceptorFn = (req, next) => {
+  const projectMatch = req.url.match(/\/projects(?:\/(\d+))?$/);
+  if (projectMatch) {
+    if (!req.headers.has('Authorization')) return fail(401, 'Please sign in again.');
+    return handleProjects(req.method, projectMatch[1], req.body);
+  }
   const taskMatch = req.url.match(/\/tasks(?:\/(\d+))?$/);
   if (taskMatch) {
     if (!req.headers.has('Authorization')) return fail(401, 'Please sign in again.');
@@ -92,4 +98,42 @@ function ok<T>(body: T) {
 
 function fail(status: number, message: string) {
   return throwError(() => new HttpErrorResponse({ status, error: { error: message } }));
+}
+
+function handleProjects(method: string, id: string | undefined, body: unknown) {
+  const projects = readProjects();
+
+  if (method === 'GET' && !id) return ok(projects);
+
+  if (method === 'POST' && !id) {
+    const nextId = Math.max(0, ...projects.map((p) => p.projectId)) + 1;
+    const created: Project = { ...(body as NewProject), projectId: nextId };
+    saveProjects([...projects, created]);
+    return ok(created);
+  }
+
+  const existing = projects.find((p) => p.projectId === Number(id));
+  if (!existing) return fail(404, 'Project not found.');
+  if (method === 'GET') return ok(existing);
+
+  if (method === 'PUT') {
+    const saved: Project = { ...(body as Project), projectId: existing.projectId };
+    saveProjects(projects.map((p) => (p.projectId === saved.projectId ? saved : p)));
+    return ok(saved);
+  }
+
+  return fail(405, 'Not supported.');
+}
+
+function readProjects(): Project[] {
+  try {
+    const saved = localStorage.getItem(PROJECTS_KEY);
+    return saved ? (JSON.parse(saved) as Project[]) : MOCK_DB.projects;
+  } catch {
+    return MOCK_DB.projects;
+  }
+}
+
+function saveProjects(projects: Project[]): void {
+  localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects));
 }
