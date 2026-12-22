@@ -1,0 +1,20 @@
+<dialog
+  #dlg
+  [style.width]="width()"
+  [attr.aria-labelledby]="_TitleId"
+  (close)="onClosed()"
+  (click)="onBackdropClick($event)"
+>
+  <header class="titlebar">
+    <h2 class="title" [id]="_TitleId">{{ title() }}</h2>
+    <button type="button" class="close-btn" aria-label="Close" (click)="close()">×</button>
+  </header>
+
+  <div class="body">
+    <ng-content />
+  </div>
+
+  <footer class="footer">
+    <ng-content select="[popup-footer]" />
+  </footer>
+</dialog>
