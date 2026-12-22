@@ -2,6 +2,8 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { UI_CONFIG } from '../../config/ui-config';
+import { NotificationService } from '../../components/notification/Service/notification.service';
 import { LoginServices } from './service/login-services.services';
 
 @Component({
@@ -14,6 +16,7 @@ export class Login implements OnInit {
   private _Fb = inject(FormBuilder);
   private _LoginServices = inject(LoginServices);
   private _Router = inject(Router);
+  private _Notify = inject(NotificationService);
 
   protected _Loading = signal(false);
   protected _ErrorMessage = signal('');
@@ -39,7 +42,10 @@ export class Login implements OnInit {
     const { username, password } = this._LoginForm.getRawValue();
 
     this._LoginServices.login({ _username: username, _password: password }).subscribe({
-      next: () => this._Router.navigate(['/dashboard']),
+      next: () => {
+        this._Notify.success(UI_CONFIG.toasts.loginSuccess);
+        this._Router.navigate(['/dashboard']);
+      },
       error: (err: HttpErrorResponse) => {
         this._Loading.set(false);
         this._ErrorMessage.set(
