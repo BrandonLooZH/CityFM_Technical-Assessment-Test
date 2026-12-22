@@ -34,6 +34,13 @@
   --panel-blur: blur(14px);
   --page-max-width: 80rem;
   --page-gutter: clamp(1rem, 3vw, 3rem);
+
+  --color-panel-glass: rgba(16, 24, 43, 0.55);
+  --color-text-tertiary: #ffffff;
+  --color-accent-3: #ff5c5c;
+  --glow-accent:
+    0 0 0 1px var(--color-border-glow),
+    0 0 16px color-mix(in srgb, var(--color-accent) 18%, transparent);
 }
 
 /* ===== 2. Base ===== */

@@ -1,0 +1,131 @@
+<div class="metric-block-container">
+  @for (block of _MetricBlocks(); track $index) {
+    @if (block._MetricBlockType === E_MetricBlockType.summarizedMetricBlock) {
+      @if (asSummarized(block._Value)._DisplayText !== '') {
+        <div
+          class="metric-card summarized-metric-block"
+          [class.is-clickable]="!!block._OnClick"
+          [attr.role]="block._OnClick ? 'button' : null"
+          [attr.tabindex]="block._OnClick ? 0 : null"
+          (click)="handleClick(block)"
+          (keydown.enter)="handleKey($event, block)"
+          (mouseenter)="handleHover(block)"
+          (mouseleave)="handleHoverEnd(block)"
+          [style.grid-column]="gridColumn(block)"
+          [style.grid-row]="gridRow(block)"
+          [style.background]="block._BackgroundColor || 'var(--color-panel-glass)'"
+        >
+          <div class="summarized-metric-block__top">
+            <span
+              class="avatar avatar--medium"
+              aria-hidden="true"
+              [style.background-color]="block._IconBackgroundColor || 'var(--color-accent)'"
+            >
+              {{ block._Icon && block._ShowIcon ? block._Icon : block._ResolvedInitials }}
+            </span>
+            <div class="summarized-metric-block__title">{{ block._Title }}</div>
+          </div>
+
+          @if (block._Photo && block._ShowPhoto) {
+            <div class="summarized-metric-block__photo-wrapper">
+              <span class="avatar metric-photo-avatar">
+                <img [src]="block._ResolvedPhoto" alt="" />
+              </span>
+            </div>
+          }
+
+          <div
+            class="summarized-metric-block__value"
+            [style.color]="asSummarized(block._Value)._DisplayTextColor"
+            [style.font-size]="asSummarized(block._Value)._DisplayTextSize"
+          >
+            {{ asSummarized(block._Value)._DisplayText }}
+          </div>
+
+          <ng-container *ngTemplateOutlet="blockActions; context: { $implicit: block }" />
+        </div>
+      }
+    } @else if (block._MetricBlockType === E_MetricBlockType.listedMetricBlock) {
+      @if (asListed(block._Value).length > 0) {
+        <div
+          class="metric-card metric-block-list"
+          [class.is-clickable]="!!block._OnClick"
+          [attr.role]="block._OnClick ? 'button' : null"
+          [attr.tabindex]="block._OnClick ? 0 : null"
+          (click)="handleClick(block)"
+          (keydown.enter)="handleKey($event, block)"
+          [style.grid-column]="gridColumn(block)"
+          [style.grid-row]="gridRow(block)"
+          [style.background]="block._BackgroundColor || 'var(--color-panel-glass)'"
+        >
+          <div class="metric-block-list__header">
+            <span [style.font-size]="block._TitleSize" style="font-weight: bold">{{ block._Title }}</span>
+            <div class="metric-block-list__header-end">
+              <span class="metric-block-list__badge">{{ asListed(block._Value).length }}</span>
+              <ng-container *ngTemplateOutlet="blockActions; context: { $implicit: block }" />
+            </div>
+          </div>
+          <div class="metric-block-list__body">
+            @for (item of asListed(block._Value); track $index) {
+              <div class="metric-block-list__item">
+                <span class="status-dot" [style.background]="item._IconColor || 'var(--color-accent)'"></span>
+                <div class="metric-block-list__item-text">
+                  <div class="metric-block-list__item-name" [style.color]="item._LabelColor">
+                    {{ item._Label }}
+                  </div>
+                  @if (item._SubLabel) {
+                    <div class="metric-block-list__item-content" [style.color]="item._SubLabelColor">
+                      {{ item._SubLabel }}
+                    </div>
+                  }
+                </div>
+                @if (item._OnEdit) {
+                  <ng-container *ngTemplateOutlet="editButton; context: { $implicit: item }" />
+                }
+              </div>
+            }
+          </div>
+        </div>
+      }
+    } @else if (block._MetricBlockType === E_MetricBlockType.customMetricBlock) {
+      <div
+        class="metric-card custom-metric-block"
+        [class.is-clickable]="!!block._OnClick"
+        [attr.role]="block._OnClick ? 'button' : null"
+        [attr.tabindex]="block._OnClick ? 0 : null"
+        (click)="handleClick(block)"
+        (keydown.enter)="handleKey($event, block)"
+        [style.grid-column]="gridColumn(block)"
+        [style.grid-row]="gridRow(block)"
+        [style.background]="block._BackgroundColor || 'var(--color-panel-glass)'"
+      >
+        <div class="custom-metric-block__body">
+          <div class="custom-metric-block__title">
+            <span [style.font-size]="block._TitleSize" style="font-weight: bold">{{ block._Title }}</span>
+          </div>
+          <ng-container *ngTemplateOutlet="block._CustomTemplate ?? null; context: { $implicit: block._Value }" />
+        </div>
+        <ng-container *ngTemplateOutlet="blockActions; context: { $implicit: block }" />
+      </div>
+    }
+  }
+</div>
+
+<ng-template #editButton let-target>
+  <button type="button" class="edit-btn" title="Edit" aria-label="Edit" (click)="handleEdit(target, $event)">
+    <span aria-hidden="true">✎</span>
+  </button>
+</ng-template>
+
+<ng-template #blockActions let-block>
+  @if (block._OnEdit || actionsTemplate()) {
+    <div class="metric-block__actions" (click)="$event.stopPropagation()">
+      @if (actionsTemplate(); as tpl) {
+        <ng-container *ngTemplateOutlet="tpl; context: { $implicit: block }" />
+      }
+      @if (block._OnEdit) {
+        <ng-container *ngTemplateOutlet="editButton; context: { $implicit: block }" />
+      }
+    </div>
+  }
+</ng-template>
