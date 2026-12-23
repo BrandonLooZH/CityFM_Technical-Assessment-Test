@@ -20,8 +20,8 @@ export interface SelectOption {
   label: string;
 }
 
-export interface FormFieldSchema {
-  name: keyof TaskFormValue;
+export interface FormFieldSchema<K extends string = string> {
+  name: K;
   label: string;
   type: 'text' | 'textarea' | 'select' | 'date';
   required: boolean;
@@ -31,11 +31,11 @@ export interface FormFieldSchema {
   /** First, unselectable entry of a select that starts empty */
   placeholder?: string;
   /** Wizard step the field belongs to (0 = Task Information, 1 = Assignment Details) */
-  step: number;
+  step?: number;
 }
 
 /** Same shape as the sample `formSchema`, extended with the fields needed to edit a task. */
-export const TASK_FORM_FIELDS: readonly FormFieldSchema[] = [
+export const TASK_FORM_FIELDS: readonly FormFieldSchema<keyof TaskFormValue>[] = [
   { name: 'name', label: 'Task Name', type: 'text', required: true, minLength: 3, step: 0 },
   { name: 'description', label: 'Description', type: 'textarea', required: true, minLength: 5, step: 0 },
   { name: 'dueDate', label: 'Due Date', type: 'date', required: true, step: 0 },

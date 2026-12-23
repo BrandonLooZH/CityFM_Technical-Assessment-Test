@@ -8,6 +8,10 @@ export const UI_CONFIG = {
     taskDeleted: 'Task deleted',
     validationError: 'Please fix validation errors',
     saveError: "Couldn't save the task. Please try again.",
+    projectCreated: 'Project created successfully',
+    projectUpdated: 'Project updated successfully',
+    projectDeleted: 'Project deleted',
+    projectSaveError: "Couldn't save the project. Please try again.",
   },
   steps: ['Task Information', 'Assignment Details', 'Review & Submit'],
 } as const;

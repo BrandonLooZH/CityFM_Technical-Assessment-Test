@@ -9,6 +9,15 @@
   } @else if (_TaskService.loading() && !_TaskService.tasks().length) {
   <p class="state" role="status">Loading dashboard...</p>
   } @else {
-  <app-metric-block [_MetricBlocks]="_Blocks()" />
+  <br />
+  <br />
+
+  <app-metric-block [_MetricBlocks]="_BlocksProjectStatus()" />
+  <br />
+  <br />
+  <button type="button" class="btn btn-primary" (click)="_ProjectDialogs.open('create')">New project</button>
+  <br />
+  <br />
+  <app-metric-block [_MetricBlocks]="_BlockProjects()" />
   }
 </div>

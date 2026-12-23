@@ -10,6 +10,7 @@ import {
 import { C_DisplayField, C_SmartTableButton } from '../../components/smart-table/smart-table.model';
 import { ProjectService } from '../../services/project.service';
 import { TaskService } from '../../services/task.service';
+import { ProjectDialogService } from './dialogs/project-dialog.service';
 
 const STATUS_COLOR = {
   'To Do': 'var(--color-text-secondary)',
@@ -27,6 +28,7 @@ export class Dashboard implements OnInit {
   protected _TaskService = inject(TaskService);
   private _Projects = inject(ProjectService);
   private _Router = inject(Router);
+  protected _ProjectDialogs = inject(ProjectDialogService);
 
   private _StatusCell = viewChild.required<TemplateRef<unknown>>('statusCell');
   private _ActionsCell = viewChild.required<TemplateRef<unknown>>('actionsCell');
@@ -61,7 +63,7 @@ export class Dashboard implements OnInit {
       .map((t) => ({ ...t, projectName: this._Projects.nameOf(t.belongsTo) })),
   );
 
-  protected _Blocks = computed(() => {
+  protected _BlocksProjectStatus = computed(() => {
     const stats = this._Stats();
     const goToTasks = () => this._Router.navigate(['/tasks']);
 
@@ -87,6 +89,18 @@ export class Dashboard implements OnInit {
         },
       );
 
+    
+
+    return [
+      count('Total tasks', stats.total, '#', 'var(--color-accent)', goToTasks),
+      count('To Do', stats.todo, '○', 'var(--color-text-secondary)'),
+      count('In Progress', stats.inProgress, '◐', 'var(--color-warning)'),
+      count('Completed', stats.completed, '✓', 'var(--color-success)'),
+      count('Overdue', stats.overdue, '!', 'var(--color-error)'),
+    ];
+  });
+
+  protected _BlockProjects= computed(()=>{
     const projectBlocks = this._Projects.projects().map(
       (project) =>
         new C_MetricBlockDetails(
@@ -103,19 +117,12 @@ export class Dashboard implements OnInit {
             ],
             _MetricBlockType: E_MetricBlockType.listedMetricBlock,
           },
-          { _ColSpan: 3 },
+          { _ColSpan: 3, _OnClick: () => {
+            this._ProjectDialogs.open('view', project)} },
         ),
     );
-
-    return [
-      count('Total tasks', stats.total, '#', 'var(--color-accent)', goToTasks),
-      count('To Do', stats.todo, '○', 'var(--color-text-secondary)'),
-      count('In Progress', stats.inProgress, '◐', 'var(--color-warning)'),
-      count('Completed', stats.completed, '✓', 'var(--color-success)'),
-      count('Overdue', stats.overdue, '!', 'var(--color-error)'),
-      ...projectBlocks,
-    ];
-  });
+    return[...projectBlocks];
+  })
 
   protected _Columns = computed(() => [
     new C_DisplayField('Task Name', 'name'),

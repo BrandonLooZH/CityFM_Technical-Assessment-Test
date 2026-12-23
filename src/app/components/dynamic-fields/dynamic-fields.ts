@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
-import { FormFieldSchema, SelectOption, TaskForm } from '../../services/task-form.model';
+import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormFieldSchema, SelectOption } from '../../services/task-form.model';
 
 let nextId = 0;
 
@@ -12,7 +12,7 @@ let nextId = 0;
   styleUrl: './dynamic-fields.css',
 })
 export class DynamicFields {
-  form = input.required<TaskForm>();
+  form = input.required<FormGroup>();
   fields = input.required<readonly FormFieldSchema[]>();
   /** Choices for selects whose options come from data, keyed by field name */
   options = input<Record<string, readonly SelectOption[]>>({});

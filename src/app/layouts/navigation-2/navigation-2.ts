@@ -8,10 +8,11 @@ import {
 } from '@angular/router';
 import { LoginServices } from '../../components/login/service/login-services.services';
 import { TaskDialogs } from '../../pages/tasks/dialogs/task-dialogs';
+import { ProjectDialogs } from '../../pages/dashboard/dialogs/project-dialogs';
 
 @Component({
   selector: 'app-navigation-2',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, TaskDialogs],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, TaskDialogs, ProjectDialogs],
   templateUrl: './navigation-2.html',
   styleUrl: './navigation-2.css',
 })
